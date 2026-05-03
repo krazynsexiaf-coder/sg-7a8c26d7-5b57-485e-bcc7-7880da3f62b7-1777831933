@@ -32,8 +32,8 @@ export default function Signup() {
     }
 
     if (result.user) {
-      // Create free tier for new user
-      await tierService.createUserTier(result.user.id, 'free');
+      // Create initial free tier
+      await tierService.createUserTier(result.user.id);
       router.push("/dashboard");
     }
     

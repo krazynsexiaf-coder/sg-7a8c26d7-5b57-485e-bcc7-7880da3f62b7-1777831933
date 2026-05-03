@@ -19,7 +19,7 @@ export const tierService = {
       throw error;
     }
 
-    return data;
+    return data as unknown as UserTier;
   },
 
   // Create initial tier for new user
@@ -28,8 +28,7 @@ export const tierService = {
       .from("user_tiers")
       .insert({
         user_id: userId,
-        tier_level: "free",
-        expires_at: null
+        tier_level: "free"
       })
       .select()
       .single();
@@ -39,7 +38,7 @@ export const tierService = {
       throw error;
     }
 
-    return data;
+    return data as unknown as UserTier;
   },
 
   // Update user tier (for payments/upgrades)
@@ -52,7 +51,7 @@ export const tierService = {
       .from("user_tiers")
       .update({
         tier_level: tierLevel,
-        expires_at: tierLevel === "free" ? null : expiresAt.toISOString()
+        current_period_end: tierLevel === "free" ? null : expiresAt.toISOString()
       })
       .eq("user_id", userId)
       .select()
@@ -63,7 +62,7 @@ export const tierService = {
       throw error;
     }
 
-    return data;
+    return data as unknown as UserTier;
   },
 
   async updateTier(userId: string, tierLevel: TierLevel, isOneTime: boolean = false): Promise<boolean> {
