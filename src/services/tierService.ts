@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { UserTier, TierLevel } from "@/types";
 
 export const tierService = {
+  // Get user's current tier
   async getUserTier(userId: string): Promise<UserTier | null> {
     const { data, error } = await supabase
       .from("user_tiers")
@@ -10,30 +11,59 @@ export const tierService = {
       .single();
 
     if (error) {
+      if (error.code === 'PGRST116') {
+        // No tier exists, return null
+        return null;
+      }
       console.error("Error fetching user tier:", error);
-      return null;
+      throw error;
     }
 
-    return data as unknown as UserTier;
+    return data;
   },
 
-  async createUserTier(userId: string, tierLevel: TierLevel = 'free'): Promise<UserTier | null> {
+  // Create initial tier for new user
+  async createUserTier(userId: string): Promise<UserTier> {
     const { data, error } = await supabase
       .from("user_tiers")
       .insert({
         user_id: userId,
-        tier_level: tierLevel,
-        tasks_this_month: 0
+        tier_level: "free",
+        expires_at: null
       })
       .select()
       .single();
 
     if (error) {
       console.error("Error creating user tier:", error);
-      return null;
+      throw error;
     }
 
-    return data as unknown as UserTier;
+    return data;
+  },
+
+  // Update user tier (for payments/upgrades)
+  async updateUserTier(userId: string, tierLevel: string): Promise<UserTier> {
+    // Calculate expiry (1 week from now for weekly subscriptions)
+    const expiresAt = new Date();
+    expiresAt.setDate(expiresAt.getDate() + 7);
+
+    const { data, error } = await supabase
+      .from("user_tiers")
+      .update({
+        tier_level: tierLevel,
+        expires_at: tierLevel === "free" ? null : expiresAt.toISOString()
+      })
+      .eq("user_id", userId)
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Error updating user tier:", error);
+      throw error;
+    }
+
+    return data;
   },
 
   async updateTier(userId: string, tierLevel: TierLevel, isOneTime: boolean = false): Promise<boolean> {
