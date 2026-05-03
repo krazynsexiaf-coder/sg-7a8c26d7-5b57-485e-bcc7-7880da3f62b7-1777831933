@@ -2,10 +2,55 @@ import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { SEO } from "@/components/SEO";
 import Link from "next/link";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 export default function Pricing() {
+  const pricingData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "ChooSolv DIY Pro",
+    "description": "AI-powered DIY task guides with complete materials lists and professional quotes",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free Plan",
+        "price": "0",
+        "priceCurrency": "USD",
+        "priceValidUntil": "2027-12-31",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "DIY Pro",
+        "price": "2.99",
+        "priceCurrency": "USD",
+        "billingIncrement": "week",
+        "priceValidUntil": "2027-12-31",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Business Owner",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "billingIncrement": "week",
+        "priceValidUntil": "2027-12-31",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Professional Marketplace",
+        "price": "24.99",
+        "priceCurrency": "USD",
+        "billingIncrement": "week",
+        "priceValidUntil": "2027-12-31",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  };
+
   const tiers = [
     {
       name: "Free",
@@ -83,6 +128,16 @@ export default function Pricing() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-muted">
+      <SEO 
+        title="Pricing - Choose Your ChooSolv Plan"
+        description="Flexible pricing for DIY enthusiasts, homeowners, landlords, and professional contractors. Start free or upgrade to unlock complete materials lists, professional quotes, and business features."
+        url="https://choosolv.com/pricing"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingData) }}
+      />
+      
       <Navigation />
       
       <section className="container py-20">

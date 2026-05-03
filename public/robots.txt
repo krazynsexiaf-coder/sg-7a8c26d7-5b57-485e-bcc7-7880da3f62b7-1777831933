@@ -1,0 +1,10 @@
+# robots.txt for ChooSolv
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /new-task
+Disallow: /tasks/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://choosolv.com/sitemap.xml

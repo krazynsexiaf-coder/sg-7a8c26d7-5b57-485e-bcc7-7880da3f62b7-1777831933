@@ -5,11 +5,13 @@ import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { SEO } from "@/components/SEO";
 import { authService } from "@/services/authService";
 import { taskService } from "@/services/taskService";
 import { tierService } from "@/services/tierService";
 import type { Task, UserTier } from "@/types";
 import { Plus, Camera, Clock, CheckCircle, AlertCircle } from "lucide-react";
+import Head from "next/head";
 
 export default function Dashboard() {
   const router = useRouter();
@@ -80,7 +82,10 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-muted">
-      <Navigation />
+      <Head>
+        <title>My Dashboard | ChooSolv</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Head>
       
       <div className="container py-12 space-y-8">
         {/* Header */}

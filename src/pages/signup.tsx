@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
+import { SEO } from "@/components/SEO";
 import { authService } from "@/services/authService";
 import { tierService } from "@/services/tierService";
 import { Wrench } from "lucide-react";
@@ -40,7 +41,12 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-muted">
+    <div className="min-h-screen bg-gradient-to-b from-white to-muted flex items-center justify-center p-4">
+      <SEO 
+        title="Sign Up - Start Using ChooSolv Free"
+        description="Create your free ChooSolv account and start getting AI-powered DIY guides for any home repair or improvement project."
+        url="https://choosolv.com/signup"
+      />
       <Navigation />
       
       <div className="container py-20">

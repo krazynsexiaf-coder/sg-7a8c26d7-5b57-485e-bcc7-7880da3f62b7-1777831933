@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
+import { SEO } from "@/components/SEO";
 import { authService } from "@/services/authService";
 import { Wrench } from "lucide-react";
 
@@ -37,7 +38,12 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-muted">
+    <div className="min-h-screen bg-gradient-to-b from-white to-muted flex items-center justify-center p-4">
+      <SEO 
+        title="Log In - Access Your ChooSolv Account"
+        description="Log in to ChooSolv to access your AI-generated DIY guides, materials lists, and task management dashboard."
+        url="https://choosolv.com/login"
+      />
       <Navigation />
       
       <div className="container py-20">
