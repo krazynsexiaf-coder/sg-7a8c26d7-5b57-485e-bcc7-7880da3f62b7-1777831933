@@ -98,7 +98,7 @@ export default function ProfessionalSignup() {
       <SEO
         title="List Your Business - Join ChooSolv Marketplace"
         description="Join ChooSolv's professional marketplace. Get qualified leads and grow your contracting business."
-        url="https://choosolv.com/professional/signup"
+        url="https://www.choosolv.com/professional/signup"
       />
 
       <Navigation />

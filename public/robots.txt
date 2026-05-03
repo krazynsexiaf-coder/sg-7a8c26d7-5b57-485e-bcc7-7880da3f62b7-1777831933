@@ -4,7 +4,9 @@ Allow: /
 Disallow: /dashboard
 Disallow: /new-task
 Disallow: /tasks/
+Disallow: /business-dashboard
+Disallow: /professional/dashboard
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://choosolv.com/sitemap.xml
+Sitemap: https://www.choosolv.com/sitemap.xml

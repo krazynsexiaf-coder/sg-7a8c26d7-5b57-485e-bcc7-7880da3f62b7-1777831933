@@ -45,7 +45,7 @@ export default function Signup() {
       <SEO 
         title="Sign Up - Start Using ChooSolv Free"
         description="Create your free ChooSolv account and start getting AI-powered DIY guides for any home repair or improvement project."
-        url="https://choosolv.com/signup"
+        url="https://www.choosolv.com/signup"
       />
       <Navigation />
       

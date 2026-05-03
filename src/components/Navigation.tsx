@@ -1,31 +1,31 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Wrench } from "lucide-react";
 
 export function Navigation() {
   return (
-    <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-      <div className="container flex items-center justify-between h-16">
-        <Link href="/" className="flex items-center gap-2 font-heading font-bold text-xl">
+    <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between">
+        <Link href="/" className="flex items-center gap-2">
           <Wrench className="h-6 w-6 text-primary" />
-          <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-            ChooSolv
-          </span>
+          <span className="font-heading text-xl font-bold">ChooSolv</span>
         </Link>
         
-        <div className="flex items-center gap-4">
-          <Link href="/pricing">
-            <Button variant="ghost">Pricing</Button>
+        <div className="flex items-center gap-6">
+          <Link href="/pricing" className="text-sm font-medium hover:text-primary transition-colors">
+            Pricing
           </Link>
-          <Link href="/marketplace">
-            <Button variant="ghost">Find Professionals</Button>
+          <Link href="/professionals" className="text-sm font-medium hover:text-primary transition-colors">
+            Find Professionals
           </Link>
-          <Link href="/login">
-            <Button variant="outline">Log In</Button>
+          <Link href="/business-dashboard" className="text-sm font-medium hover:text-primary transition-colors">
+            Business
           </Link>
-          <Link href="/signup">
-            <Button>Get Started</Button>
+          <Link href="/dashboard">
+            <Button variant="outline" size="sm">Dashboard</Button>
           </Link>
+          <ThemeSwitch />
         </div>
       </div>
     </nav>

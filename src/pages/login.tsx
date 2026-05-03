@@ -42,7 +42,7 @@ export default function Login() {
       <SEO 
         title="Log In - Access Your ChooSolv Account"
         description="Log in to ChooSolv to access your AI-generated DIY guides, materials lists, and task management dashboard."
-        url="https://choosolv.com/login"
+        url="https://www.choosolv.com/login"
       />
       <Navigation />
       

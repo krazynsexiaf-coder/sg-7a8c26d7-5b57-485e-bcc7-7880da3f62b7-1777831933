@@ -131,7 +131,7 @@ export default function Pricing() {
       <SEO 
         title="Pricing - Choose Your ChooSolv Plan"
         description="Flexible pricing for DIY enthusiasts, homeowners, landlords, and professional contractors. Start free or upgrade to unlock complete materials lists, professional quotes, and business features."
-        url="https://choosolv.com/pricing"
+        url="https://www.choosolv.com/pricing"
       />
       <script
         type="application/ld+json"

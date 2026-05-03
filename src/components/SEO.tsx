@@ -10,8 +10,8 @@ interface SEOProps {
 export function SEO({
   title = "ChooSolv - AI-Powered DIY Task Guides & Repair Solutions",
   description = "Snap a photo, get instant AI-generated step-by-step guides for any DIY task. Complete materials lists, cost estimates, and professional quotes. Perfect for homeowners, landlords, and DIY enthusiasts.",
-  image = "/og-image.png",
-  url = "https://choosolv.com"
+  image = "https://www.choosolv.com/og-image.png",
+  url = "https://www.choosolv.com"
 }: SEOProps) {
   const fullTitle = title.includes("ChooSolv") ? title : `${title} | ChooSolv`;
   
@@ -55,8 +55,8 @@ export function SEO({
 export function SEOElements({
   title = "ChooSolv - AI-Powered DIY Task Guides & Repair Solutions",
   description = "Snap a photo, get instant AI-generated step-by-step guides for any DIY task. Complete materials lists, cost estimates, and professional quotes. Perfect for homeowners, landlords, and DIY enthusiasts.",
-  image = "/og-image.png",
-  url = "https://choosolv.com"
+  image = "https://www.choosolv.com/og-image.png",
+  url = "https://www.choosolv.com"
 }: SEOProps) {
   const fullTitle = title.includes("ChooSolv") ? title : `${title} | ChooSolv`;
   

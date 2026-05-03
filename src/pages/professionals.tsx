@@ -87,7 +87,7 @@ export default function Professionals() {
       <SEO
         title="Find Professional Contractors - ChooSolv Marketplace"
         description="Browse verified contractors and service providers. Get quotes from top-rated professionals for plumbing, electrical, painting, carpentry, and more."
-        url="https://choosolv.com/professionals"
+        url="https://www.choosolv.com/professionals"
       />
 
       <Navigation />
