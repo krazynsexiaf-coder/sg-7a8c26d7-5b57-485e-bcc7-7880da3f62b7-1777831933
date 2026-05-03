@@ -22,7 +22,7 @@ export default function Dashboard() {
   }, []);
 
   const loadDashboard = async () => {
-    const session = await authService.getSession();
+    const session = await authService.getCurrentSession();
     
     if (!session) {
       router.push("/login");

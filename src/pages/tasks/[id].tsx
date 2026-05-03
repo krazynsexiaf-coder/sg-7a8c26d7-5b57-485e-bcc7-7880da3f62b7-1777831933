@@ -26,7 +26,7 @@ export default function TaskDetail() {
   }, [id]);
 
   const loadTask = async () => {
-    const session = await authService.getSession();
+    const session = await authService.getCurrentSession();
     
     if (!session) {
       router.push("/login");
