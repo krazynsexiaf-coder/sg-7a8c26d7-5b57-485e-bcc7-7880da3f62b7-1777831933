@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { Task, TaskGuide, Material, GuideStep } from "@/types";
+import type { Task, TaskGuide, Material, Step } from "@/types";
 
 export const aiService = {
   async generateTaskGuide(task: Task): Promise<TaskGuide | null> {
@@ -69,15 +69,15 @@ export const aiService = {
                          task.title.toLowerCase().includes('outlet') ||
                          task.title.toLowerCase().includes('switch');
 
-    let difficulty: 'beginner' | 'intermediate' | 'advanced';
+    let difficulty: 'easy' | 'medium' | 'hard';
     let timeEstimate: string;
     let materialCost: number;
     let professionalCost: string;
     let materials: Material[];
-    let steps: GuideStep[];
+    let steps: Step[];
 
     if (isPlumbing) {
-      difficulty = 'intermediate';
+      difficulty = 'medium';
       timeEstimate = '2-3 hours';
       materialCost = 85;
       professionalCost = '$150-$250';
@@ -134,7 +134,7 @@ export const aiService = {
         }
       ];
     } else if (isPainting) {
-      difficulty = 'beginner';
+      difficulty = 'easy';
       timeEstimate = '4-6 hours';
       materialCost = 65;
       professionalCost = '$200-$400';
@@ -190,7 +190,7 @@ export const aiService = {
         }
       ];
     } else if (isElectrical) {
-      difficulty = 'advanced';
+      difficulty = 'hard';
       timeEstimate = '1-2 hours';
       materialCost = 45;
       professionalCost = '$100-$200';
@@ -246,7 +246,7 @@ export const aiService = {
       ];
     } else {
       // Generic task
-      difficulty = 'intermediate';
+      difficulty = 'medium';
       timeEstimate = '2-4 hours';
       materialCost = 50;
       professionalCost = '$100-$200';
