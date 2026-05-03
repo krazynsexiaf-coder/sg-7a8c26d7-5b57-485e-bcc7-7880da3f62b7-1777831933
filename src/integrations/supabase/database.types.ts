@@ -15,6 +15,53 @@ export type Database = {
   }
   public: {
     Tables: {
+      chat_messages: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_quote: boolean | null
+          message_text: string
+          photo_url: string | null
+          quote_amount: number | null
+          read: boolean | null
+          receiver_id: string
+          sender_id: string
+          task_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_quote?: boolean | null
+          message_text: string
+          photo_url?: string | null
+          quote_amount?: number | null
+          read?: boolean | null
+          receiver_id: string
+          sender_id: string
+          task_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_quote?: boolean | null
+          message_text?: string
+          photo_url?: string | null
+          quote_amount?: number | null
+          read?: boolean | null
+          receiver_id?: string
+          sender_id?: string
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       maintenance_issues: {
         Row: {
           assigned_to: string | null
@@ -59,6 +106,50 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      material_alternatives: {
+        Row: {
+          affiliate_link: string | null
+          alternative_name: string
+          alternative_type: string
+          created_at: string | null
+          id: string
+          material_name: string
+          price_difference: number | null
+          task_id: string
+          trade_offs: string | null
+        }
+        Insert: {
+          affiliate_link?: string | null
+          alternative_name: string
+          alternative_type: string
+          created_at?: string | null
+          id?: string
+          material_name: string
+          price_difference?: number | null
+          task_id: string
+          trade_offs?: string | null
+        }
+        Update: {
+          affiliate_link?: string | null
+          alternative_name?: string
+          alternative_type?: string
+          created_at?: string | null
+          id?: string
+          material_name?: string
+          price_difference?: number | null
+          task_id?: string
+          trade_offs?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_alternatives_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       notifications: {
         Row: {
@@ -185,6 +276,212 @@ export type Database = {
         }
         Relationships: []
       }
+      project_comments: {
+        Row: {
+          comment_text: string
+          created_at: string | null
+          id: string
+          project_id: string
+          user_id: string
+        }
+        Insert: {
+          comment_text: string
+          created_at?: string | null
+          id?: string
+          project_id: string
+          user_id: string
+        }
+        Update: {
+          comment_text?: string
+          created_at?: string | null
+          id?: string
+          project_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_comments_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "project_gallery"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_gallery: {
+        Row: {
+          after_photo_url: string | null
+          before_photo_url: string | null
+          cost_saved: number | null
+          created_at: string | null
+          description: string | null
+          difficulty_rating: number | null
+          id: string
+          is_public: boolean | null
+          task_id: string
+          time_spent_hours: number | null
+          title: string
+          updated_at: string | null
+          upvotes: number | null
+          user_id: string
+          views: number | null
+        }
+        Insert: {
+          after_photo_url?: string | null
+          before_photo_url?: string | null
+          cost_saved?: number | null
+          created_at?: string | null
+          description?: string | null
+          difficulty_rating?: number | null
+          id?: string
+          is_public?: boolean | null
+          task_id: string
+          time_spent_hours?: number | null
+          title: string
+          updated_at?: string | null
+          upvotes?: number | null
+          user_id: string
+          views?: number | null
+        }
+        Update: {
+          after_photo_url?: string | null
+          before_photo_url?: string | null
+          cost_saved?: number | null
+          created_at?: string | null
+          description?: string | null
+          difficulty_rating?: number | null
+          id?: string
+          is_public?: boolean | null
+          task_id?: string
+          time_spent_hours?: number | null
+          title?: string
+          updated_at?: string | null
+          upvotes?: number | null
+          user_id?: string
+          views?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_gallery_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_upvotes: {
+        Row: {
+          created_at: string | null
+          id: string
+          project_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          project_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          project_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_upvotes_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "project_gallery"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seasonal_alerts: {
+        Row: {
+          alert_type: string
+          created_at: string | null
+          description: string | null
+          frequency_months: number | null
+          id: string
+          is_active: boolean | null
+          last_completed: string | null
+          next_due: string | null
+          season: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          alert_type: string
+          created_at?: string | null
+          description?: string | null
+          frequency_months?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_completed?: string | null
+          next_due?: string | null
+          season?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string | null
+          description?: string | null
+          frequency_months?: number | null
+          id?: string
+          is_active?: boolean | null
+          last_completed?: string | null
+          next_due?: string | null
+          season?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      step_verifications: {
+        Row: {
+          ai_feedback: string | null
+          ai_verification_result: string | null
+          created_at: string | null
+          id: string
+          step_number: number
+          task_id: string
+          user_photo_url: string
+          verified_at: string | null
+        }
+        Insert: {
+          ai_feedback?: string | null
+          ai_verification_result?: string | null
+          created_at?: string | null
+          id?: string
+          step_number: number
+          task_id: string
+          user_photo_url: string
+          verified_at?: string | null
+        }
+        Update: {
+          ai_feedback?: string | null
+          ai_verification_result?: string | null
+          created_at?: string | null
+          id?: string
+          step_number?: number
+          task_id?: string
+          user_photo_url?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "step_verifications_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       task_guides: {
         Row: {
           created_at: string | null
@@ -303,6 +600,54 @@ export type Database = {
           owner_id?: string
           role?: string
           status?: string
+        }
+        Relationships: []
+      }
+      user_home_profiles: {
+        Row: {
+          climate_zone: string | null
+          created_at: string | null
+          has_hvac: boolean | null
+          has_lawn: boolean | null
+          has_pool: boolean | null
+          house_age: number | null
+          id: string
+          location: string | null
+          roof_age: number | null
+          square_footage: number | null
+          updated_at: string | null
+          user_id: string
+          water_heater_age: number | null
+        }
+        Insert: {
+          climate_zone?: string | null
+          created_at?: string | null
+          has_hvac?: boolean | null
+          has_lawn?: boolean | null
+          has_pool?: boolean | null
+          house_age?: number | null
+          id?: string
+          location?: string | null
+          roof_age?: number | null
+          square_footage?: number | null
+          updated_at?: string | null
+          user_id: string
+          water_heater_age?: number | null
+        }
+        Update: {
+          climate_zone?: string | null
+          created_at?: string | null
+          has_hvac?: boolean | null
+          has_lawn?: boolean | null
+          has_pool?: boolean | null
+          house_age?: number | null
+          id?: string
+          location?: string | null
+          roof_age?: number | null
+          square_footage?: number | null
+          updated_at?: string | null
+          user_id?: string
+          water_heater_age?: number | null
         }
         Relationships: []
       }
