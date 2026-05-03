@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SEO } from "@/components/SEO";
 import Link from "next/link";
-import { Camera, Sparkles, Clock, DollarSign, Wrench, CheckCircle } from "lucide-react";
+import { Camera, Sparkles, Clock, DollarSign, Wrench, CheckCircle, Users } from "lucide-react";
 
 export default function Home() {
   const howItWorksData = {
