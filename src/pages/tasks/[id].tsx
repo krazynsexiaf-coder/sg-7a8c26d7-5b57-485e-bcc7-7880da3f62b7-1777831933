@@ -10,7 +10,7 @@ import { taskService } from "@/services/taskService";
 import { tierService } from "@/services/tierService";
 import { generateGuidePDF } from "@/lib/pdfGenerator";
 import type { Task, TaskGuide, UserTier } from "@/types";
-import { Clock, DollarSign, Wrench, Lock, ArrowLeft, Sparkles, Download, Share2, Copy, Check } from "lucide-react";
+import { Clock, DollarSign, Wrench, Lock, ArrowLeft, Sparkles, Download, Share2, Copy, Check, MessageCircle } from "lucide-react";
 
 export default function TaskDetail() {
   const router = useRouter();
@@ -154,6 +154,14 @@ export default function TaskDetail() {
               <h1 className="font-heading text-4xl font-bold">{task.title}</h1>
               
               <div className="flex gap-2 flex-shrink-0">
+                {guide && (
+                  <Link href={`/chat/${task.id}`}>
+                    <Button variant="outline" className="gap-2">
+                      <MessageCircle className="h-4 w-4" />
+                      Chat with a Pro
+                    </Button>
+                  </Link>
+                )}
                 {guide && canSeeFullContent && (
                   <Button
                     onClick={() => generateGuidePDF(task, guide)}
