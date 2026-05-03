@@ -27,7 +27,7 @@ export const taskService = {
       return null;
     }
 
-    return data;
+    return data as unknown as Task;
   },
 
   async getUserTasks(userId: string): Promise<Task[]> {
@@ -42,7 +42,7 @@ export const taskService = {
       return [];
     }
 
-    return data || [];
+    return (data || []) as unknown as Task[];
   },
 
   async getTaskWithGuide(taskId: string): Promise<{ task: Task; guide: TaskGuide | null } | null> {
@@ -67,7 +67,10 @@ export const taskService = {
       console.error("Error fetching guide:", guideError);
     }
 
-    return { task, guide: guide || null };
+    return { 
+      task: task as unknown as Task, 
+      guide: guide ? (guide as unknown as TaskGuide) : null 
+    };
   },
 
   async updateTaskStatus(taskId: string, status: Task['status']): Promise<boolean> {

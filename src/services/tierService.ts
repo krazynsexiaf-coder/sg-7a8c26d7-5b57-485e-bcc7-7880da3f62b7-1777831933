@@ -14,7 +14,7 @@ export const tierService = {
       return null;
     }
 
-    return data;
+    return data as unknown as UserTier;
   },
 
   async createUserTier(userId: string, tierLevel: TierLevel = 'free'): Promise<UserTier | null> {
@@ -33,7 +33,7 @@ export const tierService = {
       return null;
     }
 
-    return data;
+    return data as unknown as UserTier;
   },
 
   async updateTier(userId: string, tierLevel: TierLevel, isOneTime: boolean = false): Promise<boolean> {

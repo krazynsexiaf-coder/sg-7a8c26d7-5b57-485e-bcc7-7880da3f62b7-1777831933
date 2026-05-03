@@ -29,8 +29,8 @@ export default function Pricing() {
     },
     {
       name: "DIY Pro",
-      price: "$4.99",
-      period: "per month",
+      price: "$2.99",
+      period: "per week",
       oneTime: "$9.99 one-time",
       description: "Perfect for serious DIYers",
       features: [
@@ -47,8 +47,8 @@ export default function Pricing() {
     },
     {
       name: "Business Owner",
-      price: "$19.99",
-      period: "per month",
+      price: "$9.99",
+      period: "per week",
       description: "For landlords and businesses",
       features: [
         "Everything in DIY Pro",
@@ -64,8 +64,8 @@ export default function Pricing() {
     },
     {
       name: "Professional",
-      price: "$49.99",
-      period: "per month",
+      price: "$24.99",
+      period: "per week",
       description: "For contractors and service providers",
       features: [
         "Everything in Business Owner",
