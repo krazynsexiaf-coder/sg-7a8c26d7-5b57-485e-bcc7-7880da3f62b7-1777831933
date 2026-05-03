@@ -8,8 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { authService } from "@/services/authService";
 import { taskService } from "@/services/taskService";
 import { tierService } from "@/services/tierService";
+import { generateGuidePDF } from "@/lib/pdfGenerator";
 import type { Task, TaskGuide, UserTier } from "@/types";
-import { Clock, DollarSign, Wrench, Lock, ArrowLeft, Sparkles } from "lucide-react";
+import { Clock, DollarSign, Wrench, Lock, ArrowLeft, Sparkles, Download } from "lucide-react";
 
 export default function TaskDetail() {
   const router = useRouter();
@@ -110,7 +111,21 @@ export default function TaskDetail() {
           )}
           
           <div className="max-w-3xl mx-auto">
-            <h1 className="font-heading text-4xl font-bold mb-2">{task.title}</h1>
+            <div className="flex items-start justify-between gap-4 mb-2">
+              <h1 className="font-heading text-4xl font-bold">{task.title}</h1>
+              
+              {guide && canSeeFullContent && (
+                <Button
+                  onClick={() => generateGuidePDF(task, guide)}
+                  variant="outline"
+                  className="gap-2 flex-shrink-0"
+                >
+                  <Download className="h-4 w-4" />
+                  Download PDF
+                </Button>
+              )}
+            </div>
+            
             {task.description && (
               <p className="text-lg text-muted-foreground">{task.description}</p>
             )}
