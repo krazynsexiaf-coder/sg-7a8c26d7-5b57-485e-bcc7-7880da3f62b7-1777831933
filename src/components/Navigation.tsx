@@ -25,6 +25,9 @@ export function Navigation() {
           <Link href="/business-dashboard" className="text-sm font-medium hover:text-primary transition-colors">
             Business
           </Link>
+          <Link href="/maintenance-alerts" className="text-sm font-medium hover:text-primary transition-colors">
+            Alerts
+          </Link>
           <Link href="/dashboard">
             <Button variant="outline" size="sm">Dashboard</Button>
           </Link>

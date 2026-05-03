@@ -405,41 +405,86 @@ export default function TaskDetail() {
               <h2 className="font-heading text-2xl font-bold mb-4">Materials Needed</h2>
               <div className="space-y-4">
                 {guide.materials.slice(0, isFreeTier ? 3 : undefined).map((material, idx) => (
-                  <div key={idx} className="flex items-start justify-between border-b border-border pb-4 last:border-0">
-                    <div className="flex-1">
-                      <p className="font-semibold">{material.name}</p>
-                      <p className="text-sm text-muted-foreground">Quantity: {material.quantity}</p>
-                      {canSeeFullContent && material.where_to_buy && (
-                        <p className="text-sm text-primary mt-1">{material.where_to_buy}</p>
-                      )}
+                  <div key={idx} className="border-b border-border pb-4 last:border-0">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <p className="font-semibold">{material.name}</p>
+                        <p className="text-sm text-muted-foreground">Quantity: {material.quantity}</p>
+                        {canSeeFullContent && material.where_to_buy && (
+                          <p className="text-sm text-primary mt-1">{material.where_to_buy}</p>
+                        )}
+                      </div>
+                      <div className="flex flex-col items-end gap-2">
+                        <p className={`font-semibold ${!canSeeFullContent ? 'blur-sm' : ''}`}>
+                          ${material.estimated_cost}
+                        </p>
+                        {canSeeFullContent && (
+                          <div className="flex gap-2">
+                            <a 
+                              href={`https://www.amazon.com/s?k=${encodeURIComponent(material.name)}&tag=YOUR_AMAZON_TAG`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <Button size="sm" variant="outline" className="text-xs">
+                                Amazon
+                              </Button>
+                            </a>
+                            <a 
+                              href={`https://www.homedepot.com/s/${encodeURIComponent(material.name)}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <Button size="sm" variant="outline" className="text-xs">
+                                Home Depot
+                              </Button>
+                            </a>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex flex-col items-end gap-2">
-                      <p className={`font-semibold ${!canSeeFullContent ? 'blur-sm' : ''}`}>
-                        ${material.estimated_cost}
-                      </p>
-                      {canSeeFullContent && (
-                        <div className="flex gap-2">
-                          <a 
-                            href={`https://www.amazon.com/s?k=${encodeURIComponent(material.name)}&tag=YOUR_AMAZON_TAG`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Button size="sm" variant="outline" className="text-xs">
-                              Amazon
-                            </Button>
-                          </a>
-                          <a 
-                            href={`https://www.homedepot.com/s/${encodeURIComponent(material.name)}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Button size="sm" variant="outline" className="text-xs">
-                              Home Depot
-                            </Button>
-                          </a>
+                    
+                    {/* Material Alternatives */}
+                    {canSeeFullContent && material.alternatives && material.alternatives.length > 0 && (
+                      <div className="mt-4 space-y-2">
+                        <p className="text-sm font-semibold text-muted-foreground">Alternative Options:</p>
+                        <div className="grid md:grid-cols-3 gap-3">
+                          {material.alternatives.map((alt, altIdx) => (
+                            <Card key={altIdx} className={`p-3 ${
+                              alt.type === 'budget' ? 'border-green-200 bg-green-50/50' :
+                              alt.type === 'premium' ? 'border-purple-200 bg-purple-50/50' :
+                              'border-blue-200 bg-blue-50/50'
+                            }`}>
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between">
+                                  <Badge variant="outline" className={`text-xs ${
+                                    alt.type === 'budget' ? 'border-green-600 text-green-700' :
+                                    alt.type === 'premium' ? 'border-purple-600 text-purple-700' :
+                                    'border-blue-600 text-blue-700'
+                                  }`}>
+                                    {alt.type === 'budget' ? '💰 Budget' : 
+                                     alt.type === 'premium' ? '⭐ Premium' : '🌿 Eco-Friendly'}
+                                  </Badge>
+                                  <span className="text-sm font-semibold">${alt.estimated_cost}</span>
+                                </div>
+                                <p className="text-sm font-medium">{alt.name}</p>
+                                <div className="space-y-1">
+                                  <p className="text-xs font-semibold text-green-700">Pros:</p>
+                                  {alt.pros.map((pro, proIdx) => (
+                                    <p key={proIdx} className="text-xs text-muted-foreground">✓ {pro}</p>
+                                  ))}
+                                </div>
+                                <div className="space-y-1">
+                                  <p className="text-xs font-semibold text-red-700">Cons:</p>
+                                  {alt.cons.map((con, conIdx) => (
+                                    <p key={conIdx} className="text-xs text-muted-foreground">✗ {con}</p>
+                                  ))}
+                                </div>
+                              </div>
+                            </Card>
+                          ))}
                         </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 ))}
                 
