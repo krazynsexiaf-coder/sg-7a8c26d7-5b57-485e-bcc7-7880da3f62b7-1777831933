@@ -21,6 +21,7 @@ export const aiService = {
           task_id: task.id,
           difficulty_level: guide.difficulty_level,
           time_estimate: guide.time_estimate,
+          professional_time_estimate: guide.professional_time_estimate,
           total_material_cost: guide.total_material_cost,
           professional_cost_estimate: guide.professional_cost_estimate,
           steps: guide.steps,
@@ -71,6 +72,7 @@ export const aiService = {
 
     let difficulty: 'easy' | 'medium' | 'hard';
     let timeEstimate: string;
+    let professionalTimeEstimate: string;
     let materialCost: number;
     let professionalCost: string;
     let materials: Material[];
@@ -79,6 +81,7 @@ export const aiService = {
     if (isPlumbing) {
       difficulty = 'medium';
       timeEstimate = '2-3 hours';
+      professionalTimeEstimate = '1-2 hours';
       materialCost = 85;
       professionalCost = '$150-$250';
       materials = [
@@ -136,6 +139,7 @@ export const aiService = {
     } else if (isPainting) {
       difficulty = 'easy';
       timeEstimate = '4-6 hours';
+      professionalTimeEstimate = '2-3 hours';
       materialCost = 65;
       professionalCost = '$200-$400';
       materials = [
@@ -192,6 +196,7 @@ export const aiService = {
     } else if (isElectrical) {
       difficulty = 'hard';
       timeEstimate = '1-2 hours';
+      professionalTimeEstimate = '1 hour';
       materialCost = 45;
       professionalCost = '$100-$200';
       materials = [
@@ -248,6 +253,7 @@ export const aiService = {
       // Generic task
       difficulty = 'medium';
       timeEstimate = '2-4 hours';
+      professionalTimeEstimate = '1-2 hours';
       materialCost = 50;
       professionalCost = '$100-$200';
       materials = [
@@ -282,6 +288,7 @@ export const aiService = {
     return {
       difficulty_level: difficulty,
       time_estimate: timeEstimate,
+      professional_time_estimate: professionalTimeEstimate,
       total_material_cost: materialCost,
       professional_cost_estimate: professionalCost,
       steps,
