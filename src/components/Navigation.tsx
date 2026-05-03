@@ -13,6 +13,9 @@ export function Navigation() {
         </Link>
         
         <div className="flex items-center gap-6">
+          <Link href="/gallery" className="text-sm font-medium hover:text-primary transition-colors">
+            Gallery
+          </Link>
           <Link href="/pricing" className="text-sm font-medium hover:text-primary transition-colors">
             Pricing
           </Link>
