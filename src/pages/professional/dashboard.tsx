@@ -18,7 +18,7 @@ interface ProfessionalProfile {
   location: string;
   hourly_rate: number;
   rating: number;
-  review_count: number;
+  total_reviews: number;
   verified: boolean;
   featured: boolean;
 }
@@ -119,7 +119,7 @@ export default function ProfessionalDashboard() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Reviews</p>
-                <p className="text-2xl font-bold">{profile.review_count}</p>
+                <p className="text-2xl font-bold">{profile.total_reviews}</p>
               </div>
             </div>
           </Card>

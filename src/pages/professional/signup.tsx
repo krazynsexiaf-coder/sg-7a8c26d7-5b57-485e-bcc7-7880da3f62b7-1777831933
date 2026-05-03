@@ -76,7 +76,7 @@ export default function ProfessionalSignup() {
           hourly_rate: parseFloat(formData.hourlyRate),
           service_types: formData.serviceTypes,
           rating: 5.0,
-          review_count: 0,
+          total_reviews: 0,
           verified: false,
           featured: false
         });

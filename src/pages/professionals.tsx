@@ -18,7 +18,7 @@ interface Professional {
   location: string;
   hourly_rate: number;
   rating: number;
-  review_count: number;
+  total_reviews: number;
   verified: boolean;
   featured: boolean;
   avatar_url?: string;
@@ -197,7 +197,7 @@ export default function Professionals() {
                       <span className="font-semibold">{pro.rating.toFixed(1)}</span>
                     </div>
                     <span className="text-sm text-muted-foreground">
-                      ({pro.review_count} {pro.review_count === 1 ? 'review' : 'reviews'})
+                      ({pro.total_reviews} {pro.total_reviews === 1 ? 'review' : 'reviews'})
                     </span>
                   </div>
 
