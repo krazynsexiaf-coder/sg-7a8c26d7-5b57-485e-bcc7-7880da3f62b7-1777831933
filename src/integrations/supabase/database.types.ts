@@ -15,6 +15,84 @@ export type Database = {
   }
   public: {
     Tables: {
+      maintenance_issues: {
+        Row: {
+          assigned_to: string | null
+          created_at: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          photo_url: string | null
+          priority: string
+          property_name: string
+          status: string
+          title: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          created_at?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          photo_url?: string | null
+          priority: string
+          property_name: string
+          status?: string
+          title: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          assigned_to?: string | null
+          created_at?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          photo_url?: string | null
+          priority?: string
+          property_name?: string
+          status?: string
+          title?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          created_at: string | null
+          id: string
+          link: string | null
+          message: string
+          read: boolean
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          link?: string | null
+          message: string
+          read?: boolean
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          link?: string | null
+          message?: string
+          read?: boolean
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       professionals: {
         Row: {
           business_name: string
@@ -197,6 +275,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      team_members: {
+        Row: {
+          created_at: string | null
+          id: string
+          member_email: string
+          member_id: string | null
+          owner_id: string
+          role: string
+          status: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          member_email: string
+          member_id?: string | null
+          owner_id: string
+          role?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          member_email?: string
+          member_id?: string | null
+          owner_id?: string
+          role?: string
+          status?: string
+        }
+        Relationships: []
       }
       user_tiers: {
         Row: {
