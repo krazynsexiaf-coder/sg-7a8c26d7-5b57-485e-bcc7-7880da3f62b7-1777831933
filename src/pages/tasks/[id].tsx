@@ -8,9 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { authService } from "@/services/authService";
 import { taskService } from "@/services/taskService";
 import { tierService } from "@/services/tierService";
+import { verificationService } from "@/services/verificationService";
 import { generateGuidePDF } from "@/lib/pdfGenerator";
 import type { Task, TaskGuide, UserTier } from "@/types";
-import { Clock, DollarSign, Wrench, Lock, ArrowLeft, Sparkles, Download, Share2, Copy, Check, MessageCircle } from "lucide-react";
+import { Clock, DollarSign, Wrench, Lock, ArrowLeft, Sparkles, Download, Share2, Copy, Check, MessageCircle, Camera, CheckCircle, AlertCircle } from "lucide-react";
 
 export default function TaskDetail() {
   const router = useRouter();
@@ -20,10 +21,13 @@ export default function TaskDetail() {
   const [userTier, setUserTier] = useState<UserTier | null>(null);
   const [loading, setLoading] = useState(true);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [verifications, setVerifications] = useState<any[]>([]);
+  const [verifyingStep, setVerifyingStep] = useState<number | null>(null);
 
   useEffect(() => {
     if (id) {
       loadTask();
+      loadVerifications();
     }
   }, [id]);
 
@@ -58,6 +62,66 @@ export default function TaskDetail() {
     
     setUserTier(tier);
     setLoading(false);
+  };
+
+  const loadVerifications = async () => {
+    if (!id) return;
+    try {
+      const data = await verificationService.getTaskVerifications(id as string);
+      setVerifications(data);
+    } catch (error) {
+      console.error("Failed to load verifications:", error);
+    }
+  };
+
+  const handleVerifyStep = async (stepNumber: number) => {
+    if (!canSeeFullContent) {
+      alert("Upgrade to DIY Pro to use step verification!");
+      return;
+    }
+
+    setVerifyingStep(stepNumber);
+    
+    // Create file input programmatically
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async (e: any) => {
+      const file = e.target.files?.[0];
+      if (!file) {
+        setVerifyingStep(null);
+        return;
+      }
+
+      try {
+        // For demo: use a placeholder URL
+        // In production, upload to Supabase Storage
+        const photoUrl = URL.createObjectURL(file);
+        
+        const verification = await verificationService.verifyStep(
+          id as string,
+          stepNumber,
+          photoUrl
+        );
+
+        // Simulate AI verification
+        await verificationService.performAIVerification(verification.id, photoUrl);
+        
+        await loadVerifications();
+        alert("Step verified! Check the AI feedback.");
+      } catch (error) {
+        console.error("Verification failed:", error);
+        alert("Failed to verify step. Please try again.");
+      } finally {
+        setVerifyingStep(null);
+      }
+    };
+    
+    input.click();
+  };
+
+  const getStepVerification = (stepNumber: number) => {
+    return verifications.find(v => v.step_number === stepNumber);
   };
 
   const isFreeTier = userTier?.tier_level === 'free';
@@ -412,28 +476,76 @@ export default function TaskDetail() {
             <Card className="p-6">
               <h2 className="font-heading text-2xl font-bold mb-4">Step-by-Step Guide</h2>
               <div className="space-y-6">
-                {guide.steps.slice(0, isFreeTier ? 3 : undefined).map((step, idx) => (
-                  <div key={idx} className="flex gap-4">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <span className="font-semibold text-primary">{step.step_number}</span>
+                {guide.steps.slice(0, isFreeTier ? 3 : undefined).map((step, idx) => {
+                  const verification = getStepVerification(step.step_number);
+                  
+                  return (
+                    <div key={idx} className="flex gap-4">
+                      <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <span className="font-semibold text-primary">{step.step_number}</span>
+                      </div>
+                      <div className="flex-1 space-y-2">
+                        <h3 className="font-heading text-lg font-semibold">{step.title}</h3>
+                        <p className="text-muted-foreground">{step.description}</p>
+                        {canSeeFullContent && (
+                          <p className="text-sm text-primary">⏱️ {step.estimated_time}</p>
+                        )}
+                        {canSeeFullContent && step.tips && step.tips.length > 0 && (
+                          <div className="bg-muted/50 rounded-lg p-3 space-y-1">
+                            <p className="text-sm font-semibold">💡 Tips:</p>
+                            {step.tips.map((tip, tipIdx) => (
+                              <p key={tipIdx} className="text-sm text-muted-foreground">• {tip}</p>
+                            ))}
+                          </div>
+                        )}
+                        
+                        {/* Step Verification */}
+                        {canSeeFullContent && (
+                          <div className="pt-3">
+                            {!verification ? (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="gap-2"
+                                onClick={() => handleVerifyStep(step.step_number)}
+                                disabled={verifyingStep === step.step_number}
+                              >
+                                <Camera className="h-4 w-4" />
+                                {verifyingStep === step.step_number ? "Uploading..." : "Verify This Step"}
+                              </Button>
+                            ) : (
+                              <div className={`rounded-lg p-3 border ${
+                                verification.ai_verification_result === 'approved' 
+                                  ? 'bg-green-50 border-green-200' 
+                                  : 'bg-yellow-50 border-yellow-200'
+                              }`}>
+                                <div className="flex items-start gap-2">
+                                  {verification.ai_verification_result === 'approved' ? (
+                                    <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
+                                  ) : (
+                                    <AlertCircle className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                                  )}
+                                  <div className="flex-1">
+                                    <p className={`text-sm font-semibold ${
+                                      verification.ai_verification_result === 'approved' 
+                                        ? 'text-green-900' 
+                                        : 'text-yellow-900'
+                                    }`}>
+                                      {verification.ai_verification_result === 'approved' ? 'Step Verified ✓' : 'Review Needed'}
+                                    </p>
+                                    <p className="text-sm text-muted-foreground mt-1">
+                                      {verification.ai_feedback || "AI is analyzing your photo..."}
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex-1 space-y-2">
-                      <h3 className="font-heading text-lg font-semibold">{step.title}</h3>
-                      <p className="text-muted-foreground">{step.description}</p>
-                      {canSeeFullContent && (
-                        <p className="text-sm text-primary">⏱️ {step.estimated_time}</p>
-                      )}
-                      {canSeeFullContent && step.tips && step.tips.length > 0 && (
-                        <div className="bg-muted/50 rounded-lg p-3 space-y-1">
-                          <p className="text-sm font-semibold">💡 Tips:</p>
-                          {step.tips.map((tip, tipIdx) => (
-                            <p key={tipIdx} className="text-sm text-muted-foreground">• {tip}</p>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
 
                 {isFreeTier && guide.steps.length > 3 && (
                   <div className="relative">
