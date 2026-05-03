@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { authService } from "@/services/authService";
 import { taskService } from "@/services/taskService";
 import { tierService } from "@/services/tierService";
+import { aiService } from "@/services/aiService";
 import { Camera, Mic, Upload, Sparkles } from "lucide-react";
 
 export default function NewTask() {
@@ -87,6 +88,9 @@ export default function NewTask() {
       if (task) {
         // Increment task count
         await tierService.incrementTaskCount(session.user.id);
+        
+        // Start AI guide generation in background
+        aiService.generateTaskGuide(task);
         
         // Redirect to task detail page
         router.push(`/tasks/${task.id}`);

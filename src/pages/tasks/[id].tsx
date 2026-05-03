@@ -25,6 +25,17 @@ export default function TaskDetail() {
     }
   }, [id]);
 
+  // Auto-refresh while processing
+  useEffect(() => {
+    if (task?.status === 'processing' || task?.status === 'pending') {
+      const interval = setInterval(() => {
+        loadTask();
+      }, 3000); // Check every 3 seconds
+
+      return () => clearInterval(interval);
+    }
+  }, [task?.status]);
+
   const loadTask = async () => {
     const session = await authService.getCurrentSession();
     
