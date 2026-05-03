@@ -6,7 +6,7 @@ export interface Task {
   description?: string;
   photo_url?: string;
   audio_url?: string;
-  status: 'pending' | 'processing' | 'completed' | 'error';
+  status: 'pending' | 'processing' | 'completed' | 'error' | 'failed';
   created_at: string;
   updated_at: string;
 }
@@ -17,9 +17,10 @@ export interface TaskGuide {
   materials: Material[];
   steps: Step[];
   time_estimate: string;
-  difficulty_level: 'beginner' | 'intermediate' | 'advanced';
+  difficulty_level: 'beginner' | 'intermediate' | 'advanced' | 'easy' | 'medium' | 'hard';
   total_material_cost: number;
   professional_cost_estimate: string;
+  professional_time_estimate?: string;
   created_at: string;
 }
 
@@ -56,6 +57,8 @@ export interface UserTier {
   stripe_customer_id?: string;
   stripe_subscription_id?: string;
   current_period_end?: string;
+  is_one_time?: boolean;
+  tasks_this_month?: number;
   created_at: string;
   updated_at: string;
 }
