@@ -341,9 +341,33 @@ export default function TaskDetail() {
                         <p className="text-sm text-primary mt-1">{material.where_to_buy}</p>
                       )}
                     </div>
-                    <p className={`font-semibold ${!canSeeFullContent ? 'blur-sm' : ''}`}>
-                      ${material.estimated_cost}
-                    </p>
+                    <div className="flex flex-col items-end gap-2">
+                      <p className={`font-semibold ${!canSeeFullContent ? 'blur-sm' : ''}`}>
+                        ${material.estimated_cost}
+                      </p>
+                      {canSeeFullContent && (
+                        <div className="flex gap-2">
+                          <a 
+                            href={`https://www.amazon.com/s?k=${encodeURIComponent(material.name)}&tag=YOUR_AMAZON_TAG`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Button size="sm" variant="outline" className="text-xs">
+                              Amazon
+                            </Button>
+                          </a>
+                          <a 
+                            href={`https://www.homedepot.com/s/${encodeURIComponent(material.name)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Button size="sm" variant="outline" className="text-xs">
+                              Home Depot
+                            </Button>
+                          </a>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 ))}
                 
